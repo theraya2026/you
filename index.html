@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SuperSale Builder - High-Converting Sales Pages</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans&display=swap');
+
+  :root {
+    --bg-dark: #0a0a0a;
+    --accent: #ff6b1a;
+    --text-light: #eeeeee;
+    --text-dark: #111111;
+    --bg-light: #f9f9f9;
+    --transition-speed: 0.3s;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body.light-mode {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Bebas Neue', cursive;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 2.75rem;
+  }
+
+  h3 {
+    font-size: 1.9rem;
+  }
+
+  h4 {
+    font-size: 1.4rem;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+  }
+
+  a:hover,
+  a:focus {
+    color: #ff9045;
+  }
+
+  /* Dark/Light mode toggle button */
+  #mode-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent);
+    border: none;
+    color: var(--bg-dark);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 9999;
+    transition: background-color var(--transition-speed);
+  }
+
+  #mode-toggle:hover,
+  #mode-toggle:focus {
+    background: #ff8947;
+  }
+
+  /* Hero Section */
+  header.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 1rem;
+    overflow: visible;
+    user-select: none;
+  }
+
+  header.hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  header.hero p {
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    max-width: 600px;
+    color: var(--text-light);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  header.hero .cta-button {
+    margin-top: 2rem;
+    background: var(--accent);
+    color: var(--bg-dark);
+    border: none;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    padding: 0.75rem 3rem;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+    box-shadow: 0 0 10px var(--accent);
+    transition: background-color 0.3s;
+  }
+  header.hero .cta-button:hover,
+  header.hero .cta-button:focus {
+    background: #ff8947;
+    box-shadow: 0 0 15px #ff8947;
+  }
+
+  /* Hero ambient animation (orange glowing orbs) */
+  header.hero .ambient-orbs {
+    position: absolute;
+    top: 30%;
+    left: 20%;
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px var(--accent));
+    background: radial-gradient(circle, var(--accent) 60%, transparent 100%);
+    animation-timing-function: ease-in-out;
+    opacity: 0.65;
+  }
+  .orb1 {
+    width: 140px;
+    height: 140px;
+    top: 20px;
+    left: 40px;
+    animation: pulseOrb 5s infinite alternate;
+  }
+  .orb2 {
+    width: 200px;
+    height: 200px;
+    top: 80px;
+    left: 150px;
+    animation: pulseOrb 6.5s infinite alternate 1.2s;
+  }
+  .orb3 {
+    width: 80px;
+    height: 80px;
+    top: 180px;
+    left: 50px;
+    animation: pulseOrb 4.8s infinite alternate 0.7s;
+  }
+  @keyframes pulseOrb {
+    0% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(1.17);
+      opacity: 0.7;
+    }
+  }
+
+  /* Marquee Strip */
+  .marquee-strip {
+    background: var(--accent);
+    padding: 0.4rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .marquee-strip.light {
+    background: #ffb87f;
+  }
+  .marquee-content {
+    display: inline-block;
+    color: var(--bg-dark);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.45rem;
+    animation: marqueeAnimation 30s linear infinite;
+  }
+  @keyframes marqueeAnimation {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Features Section */
+  section.features {
+    max-width: 1100px;
+    padding: 4rem 1rem 5rem 1rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 2.8rem;
+  }
+
+  section.features .feature-card {
+    background: rgba(255 107 26 / 0.15);
+    border-radius: 12px;
+    padding: 2.2rem 1.8rem;
+    box-shadow: 0 0 10px rgba(255 107 26 / 0.3);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: background-color 0.3s;
+    cursor: default;
+  }
+  body.light-mode section.features .feature-card {
+    background: #ff6b1a22;
+    box-shadow: 0 0 10px #ff6b1a55;
+  }
+  section.features .feature-card:hover,
+  section.features .feature-card:focus-within {
+    background: rgba(255 107 26 / 0.3);
+    box-shadow: 0 0 20px rgba(255 107 26 / 0.6);
+  }
+  section.features .feature-card svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    margin-bottom: 1rem;
+  }
+  body.light-mode section.features .feature-card svg {
+    stroke: #ff6b1a;
+  }
+  section.features .feature-card h3 {
+    margin-bottom: 0.7rem;
+    font-size: 1.5rem;
+  }
+  section.features .feature-card p {
+    font-size: 1rem;
+    color: var(--text-light);
+  }
+  body.light-mode section.features .feature-card p {
+    color: var(--text-dark);
+  }
+
+  /* Pricing Card */
+  section.pricing {
+    background: rgba(255 107 26 / 0.12);
+    max-width: 400px;
+    margin: 0 auto 5rem auto;
+    padding: 2rem 2.5rem 3rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255 107 26 / 0.48);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  body.light-mode section.pricing {
+    background: #ff6b1a22;
+    box-shadow: 0 0 25px #ff6b1a88;
+  }
+  section.pricing h2 {
+    font-size: 2.7rem;
+    margin-bottom: 0.2rem;
+    color: var(--accent);
+  }
+  section.pricing .price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.6rem;
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+    user-select: none;
+  }
+  section.pricing .details {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-bottom: 1.8rem;
+  }
+  body.light-mode section.pricing .details {
+    color: var(--text-dark);
+  }
+  section.pricing ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 2.8rem auto;
+    max-width: 280px;
+    text-align: left;
+  }
+  section.pricing ul li {
+    padding-left: 2.8rem;
+    position: relative;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+  }
+  body.light-mode section.pricing ul li {
+    color: var(--text-dark);
+  }
+  section.pricing ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 1.3rem;
+  }
+  section.pricing button {
+    background: var(--accent);
+    border: none;
+    padding: 1rem 3rem;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    color: var(--bg-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 0 14px var(--accent);
+    transition: background-color 0.3s;
+  }
+  section.pricing button:hover,
+  section.pricing button:focus {
+    background: #ff8947;
+    box-shadow: 0 0 20px #ff8947;
+  }
+
+  /* FAQ Accordion */
+  section.faq {
+    max-width: 900px;
+    margin: 0 auto 6rem auto;
+    padding: 0 1rem;
+  }
+  section.faq h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1.8rem;
+    text-align: center;
+    color: var(--accent);
+  }
+
+  .faq-item {
+    background: rgba(255 107 26 / 0.12);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 20px rgba(255 107 26 / 0.4);
+    overflow: hidden;
+    transition: background-color 0.3s;
+  }
+  body.light-mode .faq-item {
+    background: #ff6b1a22;
+    box-shadow: 0 0 14px #ff6b1a88;
+  }
+  .faq-item button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 1.2rem 1.6rem 1.2rem 1.6rem;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.45rem;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  body.light-mode .faq-item button {
+    color: #ff6b1a;
+  }
+  .faq-item button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .faq-item button .arrow {
+    transition: transform 0.3s ease;
+    font-size: 1.4rem;
+  }
+  .faq-item[aria-expanded="true"] button .arrow {
+    transform: rotate(90deg);
+  }
+  .faq-answer {
+    padding: 0 1.6rem 1.6rem 1.6rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    display: none;
+  }
+  body.light-mode .faq-answer {
+    color: var(--text-dark);
+  }
+  .faq-item[aria-expanded="true"] .faq-answer {
+    display: block;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--accent);
+    color: var(--bg-dark);
+    text-align: center;
+    font-family: 'Bebas Neue', cursive;
+    font-weight: 600;
+    padding: 1rem 1rem;
+    user-select: none;
+    font-size: 1rem;
+    box-shadow: 0 -5px 15px #ff6b1aaa inset;
+  }
+
+  /* Scroll reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Live sales counter */
+  #live-sales {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--accent);
+    color: var(--bg-dark);
+    font-family: 'Bebas Neue', cursive;
+    padding: 0.55rem 1.4rem;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    box-shadow: 0 0 10px var(--accent);
+    user-select: none;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  #live-sales svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--bg-dark);
+  }
+
+</style>
+</head>
+<body>
+<button id="mode-toggle" aria-label="Toggle dark/light mode">Light Mode</button>
+
+<header class="hero" role="banner" aria-label="Hero section">
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <h1 class="reveal">Build Sales Pages That Convert</h1>
+  <p class="reveal">Create stunning, high-converting sales pages in minutes with our intuitive web builder. No coding required.</p>
+  <button class="cta-button reveal" aria-label="Start building your sales page now">Get Started</button>
+</header>
+
+<section class="marquee-strip" aria-hidden="true" tabindex="-1">
+  <div class="marquee-content" aria-hidden="true">
+    🚀 Join 15,237 marketers boosting their sales with SuperSale Builder &nbsp;&bull;&nbsp; 24/7 Support &nbsp;&bull;&nbsp; 99.9% Uptime &nbsp;&bull;&nbsp; AI Powered Templates &nbsp;&bull;&nbsp;
+  </div>
+</section>
+
+<section class="features" aria-label="Features">
+  <article class="feature-card reveal" tabindex="0">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="none" /><path d="M8 12l2 2 4-4" fill="none"/></svg>
+    <h3>Drag & Drop Editor</h3>
+    <p>Intuitively design every section of your page with zero coding – just drag, drop, and adjust.</p>
+  </article>
+
+  <article class="feature-card reveal" tabindex="0">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" ry="2" fill="none"/><path d="M8 10h8M8 14h5" fill="none"/></svg>
+    <h3>Mobile-Optimized</h3>
+    <p>Your pages look flawless on every device, ensuring no visitor is left behind.</p>
+  </article>
+
+  <article class="feature-card reveal" tabindex="0">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7-6-4-6 4 2-7-5.5-4h7z" fill="none"/></svg>
+    <h3>Fast Loading Times</h3>
+    <p>Optimized code and asset delivery for lightning-fast page loads and improved
